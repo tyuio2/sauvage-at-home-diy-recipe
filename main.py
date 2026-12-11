@@ -23,16 +23,20 @@ RECIPE = (
     "Safety: patch-test the diluted scent on your inner forearm and wait 48 hours; "
     "keep alcohol away from flame, work ventilated, avoid eyes and broken skin, "
     "keep out of reach of children and pets, store in dark glass away from heat "
-    "and light; bergamot can raise sun sensitivity, so avoid sun on scented skin."
+    "and light; bergamot can raise sun sensitivity, so avoid sun on scented skin; "
+    "label the bottle with the date."
 )
 
 
 def main() -> int:
+    text = RECIPE + "\n"
+    if not 1 <= len(text) <= 1000:
+        raise ValueError("entry must be 1-1000 characters")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(RECIPE + "\n")
+        f.write(text)
     os.chmod(path, 0o644)
     print(RECIPE)
     return 0
